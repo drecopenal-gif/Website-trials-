@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STRIMHUB - TeraBox Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#070b18;--card:rgba(255,255,255,0.07);--card2:rgba(255,255,255,0.10);
+--border:rgba(255,255,255,0.12);--blue:#3b82f6;--blue2:#60a5fa;--cyan:#22d3ee;
+--text:#eef2ff;--muted:#9aa3c2;--ok:#22c55e;--radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Outfit',sans-serif;background:radial-gradient(1200px 600px at 20% -10%, #1e3a8a 0%, transparent 60%),radial-gradient(900px 500px at 90% 0%, #0e7490 0%, transparent 60%),var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(20px);background:rgba(7,11,24,0.7);border-bottom:1px solid var(--border);padding:14px 18px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Space Grotesk';font-weight:800;font-size:22px;letter-spacing:1px;cursor:pointer;user-select:none;display:flex;align-items:center;gap:10px}
+.logo span{width:36px;height:36px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--cyan));border-radius:10px;box-shadow:0 8px 24px rgba(59,130,246,0.4)}
+.badge{font-size:11px;padding:6px 10px;border-radius:999px;background:rgba(59,130,246,0.15);border:1px solid rgba(59,130,246,0.3);color:var(--blue2)}
+.container{max-width:1080px;margin:0 auto;padding:18px}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,0.09),rgba(255,255,255,0.04));border:1px solid var(--border);backdrop-filter:blur(18px);border-radius:var(--radius);box-shadow:0 10px 40px rgba(0,0,0,0.35)}
+.btn{border:0;padding:14px 18px;border-radius:14px;font-weight:700;cursor:pointer;transition:.25s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#051018;box-shadow:0 10px 24px rgba(59,130,246,0.35)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(59,130,246,0.45)}
+.btn-ghost{background:rgba(255,255,255,0.06);border:1px solid var(--border);color:var(--text)}
+.btn-ghost:hover{background:rgba(255,255,255,0.10)}
+.btn-block{width:100%}
+.progress-wrap{height:6px;background:rgba(255,255,255,0.08);border-radius:999px;overflow:hidden}
+.progress{height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));width:0%;transition:width.4s ease}
+.page-indicator{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.card-premium{padding:28px;position:relative;overflow:hidden}
+.card-premium::before{content:"";position:absolute;inset:-1px;background:linear-gradient(135deg,rgba(59,130,246,0.35),transparent 40%,rgba(34,211,238,0.25));pointer-events:none}
+.pill{font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.25);color:#86efac}
+.grid{display:grid;gap:16px}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.ad-box{min-height:120px;border-radius:14px;border:1px dashed rgba(255,255,255,0.18);background:rgba(255,255,255,0.04);display:grid;place-items:center;color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase;position:relative;overflow:hidden;padding:10px}
+.countdown{font-size:42px;font-weight:800;letter-spacing:-1px}
+.timer-ring{width:84px;height:84px;border-radius:50%;border:4px solid rgba(255,255,255,0.12);border-top-color:var(--cyan);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hidden{display:none!important}
+.view{animation:fadeUp.35s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.input{width:100%;padding:14px 14px;border-radius:12px;background:rgba(0,0,0,0.35);border:1px solid var(--border);color:var(--text);outline:none}
+.input:focus{border-color:var(--blue)}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:14px}
+.modal{position:fixed;inset:0;background:rgba(3,6,16,0.75);backdrop-filter:blur(14px);display:grid;place-items:center;z-index:100;padding:18px}
+.link-item{padding:14px;border-radius:14px;background:rgba(255,255,255,0.05);border:1px solid var(--border);display:flex;justify-content:space-between;gap:12px;align-items:center}
+.shimmer{position:relative;overflow:hidden}
+.shimmer::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.12),transparent);transform:translateX(-100%);animation:shim 1.6s infinite}
+@keyframes shim{to{transform:translateX(100%)}}
+@media(max-width:600px){.countdown{font-size:34px}.logo{font-size:19px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo" id="logoBtn"><span>S</span> STRIMHUB</div>
+<div style="display:flex;gap:8px;align-items:center">
+<span id="premiumStatusBadge" class="badge">FREE</span>
+<button class="btn btn-ghost" style="padding:8px 12px;font-size:12px" onclick="router('#home')">Home</button>
+</div>
+</header>
+<div class="container">
+<div id="homeView" class="view">
+<div class="glass card-premium">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+<div><div class="pill">● PREMIUM UNLOCKED EXPERIENCE</div><h1 style="font-family:Space Grotesk;font-size:36px;margin:12px 0 6px">TeraBox Premium</h1><p style="color:var(--muted)">Fast, secure & ad-optimized premium access. Choose your method to activate.</p></div>
+<div style="width:120px;height:120px;border-radius:24px;background:linear-gradient(135deg,#1d4ed8,#06b6d4);display:grid;place-items:center;font-size:52px;box-shadow:0 20px 40px rgba(59,130,246,0.35)">📦</div>
+</div>
+<div class="grid grid-2" style="margin-top:20px">
+<div class="glass" style="padding:18px;cursor:pointer" onclick="router('#premium')">
+<h3>🔓 Unlock Premium</h3><p style="color:var(--muted);font-size:13px;margin:8px 0 12px">Start verification & activation flow</p><div class="btn btn-primary btn-block">Get Premium Access</div>
+</div>
+<div class="glass" style="padding:18px">
+<h3>🛡️ Premium Status</h3><div id="homeStatus" style="margin:10px 0;color:var(--muted);font-size:13px">Checking...</div><div class="progress-wrap"><div id="homeProgress" class="progress"></div></div>
+</div>
+</div>
+</div>
+<div class="glass" style="padding:14px;margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+<span class="badge">Glassmorphism</span><span class="badge">Ad Refresh</span><span class="badge">LocalStorage</span><span class="badge">Mobile First</span>
+</div>
+</div>
+<div id="premiumOptionsView" class="view hidden">
+<div class="glass" style="padding:22px">
+<h2 style="font-family:Space Grotesk">Choose Activation Type</h2><p style="color:var(--muted);margin:8px 0 18px">Select how you want to unlock TeraBox Premium</p>
+<div class="grid grid-2">
+<div class="glass" style="padding:18px;cursor:pointer" onclick="startAPK()">
+<h3>📱 TeraBox Premium APK</h3><p style="color:var(--muted);font-size:13px;margin:8px 0">6 Pages × Fast Ad Journey</p><ul style="font-size:12px;color:var(--muted);margin-left:14px"><li>2 Banner Ads per page</li><li>6 sec timer + progress</li></ul><div class="btn btn-primary btn-block" style="margin-top:12px">Start APK Flow →</div>
+</div>
+<div class="glass" style="padding:18px;cursor:pointer" onclick="router('#license')">
+<h3>🔑 Premium License Approved</h3><p style="color:var(--muted);font-size:13px;margin:8px 0">Multi-Phase Verification</p><ul style="font-size:12px;color:var(--muted);margin-left:14px"><li>6 phases • License Key System</li><li>Time based expiry</li></ul><div class="btn btn-ghost btn-block" style="margin-top:12px">Start License Flow →</div>
+</div>
+</div>
+</div>
+</div>
+<div id="apkView" class="view hidden">
+<div class="glass" style="padding:16px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="page-indicator" id="apkIndicator">Page 1 of 6</span><span class="badge" id="apkPhaseBadge">APK MODE</span></div>
+<div class="progress-wrap" style="margin:12px 0"><div id="apkProgress" class="progress"></div></div>
+<div class="grid" style="grid-template-columns:1fr 1fr;gap:12px" id="apkAdsTop"></div>
+<div class="glass" style="padding:22px;margin:14px 0;text-align:center">
+<div class="timer-ring" style="margin:0 auto 14px"></div>
+<div class="countdown" id="apkCountdown">6</div>
+<p style="color:var(--muted);font-size:13px;margin-top:6px">Please wait, verifying your request...</p>
+<div class="shimmer" style="height:8px;background:rgba(255,255,255,0.08);border-radius:999px;margin-top:14px"><div id="apkShimmerBar" class="progress" style="width:0%"></div></div>
+</div>
+<div class="grid" style="grid-template-columns:1fr 1fr;gap:12px" id="apkAdsBottom"></div>
+<div id="apkNextWrap" class="hidden" style="margin-top:16px"><button class="btn btn-primary btn-block" style="padding:18px;font-size:18px" onclick="window.open('https://t.me/techinsiderAs/16075?single','_blank')">NEXT → Get APK</button></div>
+</div>
+</div>
+<div id="licenseView" class="view hidden">
+<div class="glass" style="padding:22px">
+<h2>Select Validity</h2><p style="color:var(--muted);margin:8px 0 14px">Each option = Pages × Phases • Example 6/1 = 6 pages × 1 phase</p>
+<div class="grid grid-2" id="validityGrid"></div>
+</div>
+</div>
+<div id="phaseView" class="view hidden">
+<div class="glass" style="padding:16px">
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span class="page-indicator" id="phaseIndicator">Phase 1 • Page 1</span><span class="badge" id="phaseBadge">LICENSE MODE</span></div>
+<div class="progress-wrap" style="margin:12px 0"><div id="phaseProgress" class="progress"></div></div>
+<div class="grid" style="grid-template-columns:1fr 1fr;gap:12px" id="phaseAdsTop"></div>
+<div class="glass" style="padding:22px;margin:14px 0;text-align:center">
+<div class="timer-ring" style="margin:0 auto 14px"></div>
+<div class="countdown" id="phaseCountdown">6</div>
+<p style="color:var(--muted);font-size:13px" id="phaseMsg">Verifying license phase...</p>
+</div>
+<div class="grid" style="grid-template-columns:1fr 1fr;gap:12px" id="phaseAdsBottom"></div>
+<div id="phaseSuccess" class="hidden glass" style="padding:18px;margin-top:14px;text-align:center;border:1px solid rgba(34,197,94,0.25)">
+<div style="font-size:28px">✅</div><h3 id="phaseSuccessTitle">Phase 1 Completed</h3><p style="color:var(--muted)" id="phaseSuccessSub">Starting Phase 2...</p>
+</div>
+</div>
+</div>
+<div id="keyView" class="view hidden">
+<div class="glass" style="padding:22px;text-align:center">
+<div style="font-size:42px">🎉</div><h2>Premium Unlocked</h2><p style="color:var(--muted);margin:8px 0 16px">Your license key is ready</p>
+<div class="glass" style="padding:16px;display:flex;justify-content:space-between;align-items:center;gap:10px">
+<code id="licenseKeyText" style="font-size:20px;font-weight:800;letter-spacing:1px">STRM-XXXX-XXXX</code><button class="btn btn-ghost" onclick="copyKey()">Copy</button>
+</div>
+<div style="margin-top:18px;text-align:left">
+<label style="font-size:13px;color:var(--muted)">Paste your license key</label><input id="keyInput" class="input" placeholder="STRM-XXXX-XXXX" style="margin-top:6px">
+<button class="btn btn-primary btn-block" style="margin-top:12px" onclick="activateKey()">Start Your Premium TeraBox</button>
+</div>
+</div>
+</div>
+<div id="activateView" class="view hidden">
+<div class="glass" style="padding:22px;text-align:center">
+<div id="activateIcon" style="font-size:48px">✅</div><h2 id="activateTitle">Your Premium TeraBox is now Active.</h2><p id="activateSub" style="color:var(--muted);margin:10px 0">Expires in...</p>
+<div class="progress-wrap" style="margin:16px 0"><div id="activateProgress" class="progress" style="width:100%"></div></div>
+<button class="btn btn-ghost btn-block" onclick="router('#home')">Go Home</button>
+</div>
+</div>
+<div id="goView" class="view hidden">
+<div class="glass" style="padding:16px">
+<div style="display:flex;justify-content:space-between"><span class="page-indicator" id="goIndicator">Shortener Page 1 of 2</span><span class="badge">PROTECTED LINK</span></div>
+<div class="progress-wrap" style="margin:12px 0"><div id="goProgress" class="progress"></div></div>
+<div class="grid" style="grid-template-columns:1fr 1fr;gap:12px" id="goAdsTop"></div>
+<div class="glass" style="padding:22px;margin:14px 0;text-align:center">
+<div class="countdown" id="goCountdown">4</div><p style="color:var(--muted);font-size:13px">Preparing your video...</p>
+<button id="goWatchBtn" class="btn btn-primary btn-block hidden" style="margin-top:14px;padding:16px">▶ Watch Your Video</button>
+</div>
+<div class="grid" style="grid-template-columns:1fr 1fr;gap:12px" id="goAdsBottom"></div>
+</div>
+</div>
+<div id="adminView" class="view hidden">
+<div class="glass" style="padding:18px">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><h2 style="font-family:Space Grotesk">STRIMHUB ADMIN</h2><button class="btn btn-ghost" onclick="adminLogout()">Logout</button></div>
+<div style="display:flex;gap:8px;margin:14px 0;flex-wrap:wrap">
+<button class="btn btn-ghost" onclick="adminTab('dash')">Dashboard</button>
+<button class="btn btn-ghost" onclick="adminTab('create')">Create Short Link</button>
+<button class="btn btn-ghost" onclick="adminTab('list')">Previous Links</button>
+<button class="btn btn-ghost" onclick="adminTab('settings')">Settings</button>
+</div>
+<div id="adminDash" class="glass" style="padding:16px">
+<div class="grid grid-2">
+<div class="glass" style="padding:14px"><div style="color:var(--muted);font-size:12px">Total Links</div><div id="statTotal" style="font-size:28px;font-weight:800">0</div></div>
+<div class="glass" style="padding:14px"><div style="color:var(--muted);font-size:12px">Premium</div><div id="statPrem" style="font-size:18px;font-weight:700">FREE</div></div>
+</div>
+</div>
+<div id="adminCreate" class="glass hidden" style="padding:16px">
+<label style="font-size:13px;color:var(--muted)">Original TeraBox URL</label><input id="origUrl" class="input" placeholder="https://terabox.com/s/...." style="margin:6px 0 12px">
+<button class="btn btn-primary btn-block" onclick="createShort()">Generate Short Link</button>
+<div id="createResult" class="hidden" style="margin-top:12px"></div>
+</div>
+<div id="adminList" class="hidden">
+<input id="searchLinks" class="input" placeholder="Search links..." oninput="renderLinks()" style="margin-bottom:10px">
+<div id="linksContainer" class="grid"></div>
+</div>
+<div id="adminSettings" class="hidden glass" style="padding:16px">
+<div class="kv"><span>Clear All Links</span><button class="btn btn-ghost" onclick="clearLinks()">Clear</button></div>
+<div class="kv"><span>Reset Premium</span><button class="btn btn-ghost" onclick="resetPremium()">Reset</button></div>
+<div class="kv"><span>Export Data</span><button class="btn btn-ghost" onclick="exportData()">Export JSON</button></div>
+</div>
+</div>
+</div>
+</div>
+<div id="pwdModal" class="modal hidden">
+<div class="glass" style="padding:22px;width:100%;max-width:360px">
+<h3>Admin Access</h3><p style="color:var(--muted);font-size:13px;margin:6px 0 12px">Enter password to continue</p>
+<input id="pwdInput" type="password" class="input" placeholder="Password"><div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-ghost btn-block" onclick="closePwd()">Cancel</button><button class="btn btn-primary btn-block" onclick="checkPwd()">Unlock</button></div>
+<p id="pwdError" style="color:#f87171;font-size:12px;margin-top:8px" class="hidden">Wrong password</p>
+</div>
+</div>
+<script>
+const LS={links:'strimhub_links',prem:'strimhub_premium',exp:'strimhub_expiry',key:'strimhub_key',admin:'strimhub_admin'};
+function getLinks(){try{return JSON.parse(localStorage.getItem(LS.links)||'[]')}catch{return []}}
+function saveLinks(a){localStorage.setItem(LS.links,JSON.stringify(a))}
+function isPremiumActive(){const exp=parseInt(localStorage.getItem(LS.exp)||'0',10);if(!exp) return false;if(Date.now()>exp){localStorage.removeItem(LS.prem);localStorage.removeItem(LS.exp);return false}return true;}
+function getRemaining(){const exp=parseInt(localStorage.getItem(LS.exp)||'0',10);return Math.max(0,exp-Date.now())}
+function formatMs(ms){if(ms<=0) return 'Expired';const m=Math.floor(ms/60000);if(m<60) return m+' min left';const h=Math.floor(m/60);const rm=m%60;if(h<24) return h+'h '+rm+'m left';return Math.floor(h/24)+'d '+h%24+'h left'}
+function injectAdScript(containerId, key, w, h){
+ const cont=document.getElementById(containerId); if(!cont) return; cont.innerHTML='';
+ const ph=document.createElement('div'); ph.className='ad-box'; ph.innerHTML=`Banner Ad Placeholder<br><b>${w} x ${h}</b><br>key: ${key}`; cont.appendChild(ph);
+ try{
+   const s1=document.createElement('script'); s1.text=`atOptions = {'key':'${key}','format':'iframe','height':${h},'width':${w},'params':{}};`;
+   const s2=document.createElement('script'); s2.src=`https://www.highperformanceformat.com/${key}/invoke.js`; cont.appendChild(s1); cont.appendChild(s2);
+ }catch(e){}
+}
+function refreshAllAds(prefix){
+ const ids=[`${prefix}AdsTop`,`${prefix}AdsBottom`];
+ ids.forEach((gid)=>{
+  const g=document.getElementById(gid); if(!g) return; g.innerHTML='';
+  const c1=document.createElement('div');c1.id=`${gid}-1`; const c2=document.createElement('div');c2.id=`${gid}-2`;
+  g.appendChild(c1);g.appendChild(c2);
+  injectAdScript(`${gid}-1`,'fe5425c87d33c6441e36242e1aa8281b',300,250);
+  injectAdScript(`${gid}-2`,'4c342efed49c6f38506bdcbbb7ecee4a',728,90);
+ });
+}
+function router(hash){location.hash=hash; handleRoute();}
+function handleRoute(){
+ const h=location.hash||'#home'; document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden'));
+ if(h.startsWith('#/go/')){const code=h.split('/go/')[1]; handleGo(code); document.getElementById('goView').classList.remove('hidden'); return;}
+ const map={'#home':'homeView','#premium':'premiumOptionsView','#apk':'apkView','#license':'licenseView','#phase':'phaseView','#key':'keyView','#activate':'activateView','#admin':'adminView'};
+ const id=map[h]||'homeView'; document.getElementById(id).classList.remove('hidden');
+ if(id==='homeView') updateHome(); if(id==='licenseView') renderValidity();
+ if(id==='adminView') {if(localStorage.getItem(LS.admin)!=='1'){router('#home'); openPwd();} else {adminTab('dash');}}
+}
+window.addEventListener('hashchange',handleRoute);
+window.addEventListener('load',()=>{handleRoute(); setInterval(checkExpiry,1000); updateHome();});
+function updateHome(){
+ const active=isPremiumActive();
+ document.getElementById('premiumStatusBadge').textContent=active?'PREMIUM':'FREE';
+ document.getElementById('premiumStatusBadge').style.background=active?'rgba(34,197,94,0.18)':'rgba(59,130,246,0.15)';
+ const rem=getRemaining();
+ document.getElementById('homeStatus').innerHTML=active?`✅ Active • ${formatMs(rem)} • Key: ${localStorage.getItem(LS.key)||'-'}`:'No active premium. Activate to unlock protected links.';
+ document.getElementById('homeProgress').style.width=active?'100%':'0%';
+}
+let apkTimer=null, apkPage=1, apkTotal=6;
+function startAPK(){apkPage=1; router('#apk'); runAPKPage();}
+function runAPKPage(){
+ if(apkPage>apkTotal){document.getElementById('apkNextWrap').classList.remove('hidden'); document.getElementById('apkCountdown').textContent='Done'; return;}
+ refreshAllAds('apk');
+ document.getElementById('apkIndicator').textContent=`Page ${apkPage} of ${apkTotal}`;
+ document.getElementById('apkProgress').style.width=`${(apkPage/apkTotal*100)}%`;
+ document.getElementById('apkNextWrap').classList.add('hidden');
+ let c=6; document.getElementById('apkCountdown').textContent=c; document.getElementById('apkShimmerBar').style.width='0%';
+ clearInterval(apkTimer);
+ apkTim
